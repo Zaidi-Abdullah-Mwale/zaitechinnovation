@@ -1,3 +1,4 @@
+import type { Viewport } from "next";
 import { Syne, DM_Sans } from "next/font/google";
 import "./globals.css";
 import Navbar from "./components/Navbar";
@@ -22,7 +23,11 @@ export const metadata = {
   description: "We help businesses grow through innovative technology, modern websites, and IT solutions.",
   keywords: "SaaS, innovation, digital growth, web development, IT solutions",
   authors: [{ name: "Zaitech Innovation" }],
-  viewport: "width=device-width, initial-scale=1",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

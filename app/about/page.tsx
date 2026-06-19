@@ -16,12 +16,18 @@ const values = [
 ];
 
 const timeline = [
-  { year: "2019", title: "Founded in Lusaka", desc: "Zaitech Innovation was established with a vision to transform Zambia's digital landscape." },
-  { year: "2020", title: "First 10 Clients", desc: "Delivered our first batch of websites and software solutions, earning strong word-of-mouth referrals." },
-  { year: "2021", title: "Service Expansion", desc: "Expanded into mobile app development and digital marketing services to serve clients better." },
-  { year: "2022", title: "Enterprise Projects", desc: "Secured first enterprise contracts , school management and hotel management systems." },
+  { year: "2019", title: "Founded in Lusaka", desc: "Zaitech Innovation was established to transform Zambia's digital landscape." },
+  { year: "2021", title: "Service Expansion", desc: "Grew into mobile app development and digital marketing alongside web and software." },
   { year: "2023", title: "30+ Clients Served", desc: "Reached 30+ satisfied clients across multiple industries throughout Zambia." },
-  { year: "2024+", title: "Growing Strong", desc: "Continuing to grow our team and service offering to serve even more Zambian businesses." },
+  { year: "2024+", title: "Growing Strong", desc: "Continuing to grow our team and offering to serve even more Zambian businesses." },
+];
+
+// TODO: replace with real team members
+const team = [
+  { initials: "ZAM", name: "Zaidi Abdula Mwale", role: "Founder & CEO" },
+  { initials: "AM", name: "Kelvin Banda", role: "Lead Developer" },
+  { initials: "TB", name: "Dumiso Mvula", role: "UI/UX Designer" },
+  { initials: "CN", name: "Isaac Phiri", role: "Project Manager" },
 ];
 
 export default function AboutPage() {
@@ -115,6 +121,31 @@ export default function AboutPage() {
                   </div>
                   <h4 className="font-extrabold text-[#0d2461] text-[17px] mb-2">{v.title}</h4>
                   <p className="text-[#4a5568] text-sm leading-relaxed">{v.desc}</p>
+                </div>
+              </FadeIn>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Team */}
+      <section className="py-20 bg-white">
+        <div className="max-w-[1200px] mx-auto px-6">
+          <FadeIn>
+            <div className="text-center mb-14">
+              <span className="section-tag">The People Behind Zaitech</span>
+              <h2 className="section-title">Meet Our <span>Team</span></h2>
+            </div>
+          </FadeIn>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {team.map((m, i) => (
+              <FadeIn key={i} delay={i * 70}>
+                <div className="bg-[#f0f2f8] rounded-2xl p-7 text-center border border-[#dde2ef] hover:border-[#e85e1a]/30 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300">
+                  <div className="w-16 h-16 mx-auto rounded-full bg-gradient-to-br from-[#e85e1a] to-[#c44c0e] flex items-center justify-center font-bold text-white text-lg mb-4">
+                    {m.initials}
+                  </div>
+                  <h4 className="font-extrabold text-[#0d2461] text-[17px]">{m.name}</h4>
+                  <p className="text-[#4a5568] text-sm">{m.role}</p>
                 </div>
               </FadeIn>
             ))}

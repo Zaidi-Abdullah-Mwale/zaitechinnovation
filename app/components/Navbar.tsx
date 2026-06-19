@@ -35,9 +35,9 @@ export default function Navbar() {
               <img 
                 src="/logo4.png"
                 alt="ZAITECH Logo"
-                className="w-30 h-20 object-contain rounded-xl shadow-lg group-hover:shadow-[#e85e1a]/40 transition-all"
+                className="w-30 h-40 object-contain transition-all"
               />
-              <div className="absolute -inset-1 bg-[#e85e1a] rounded-xl opacity-0 group-hover:opacity-20 blur-md transition-opacity"></div>
+              <div className="absolute -inset-1 rounded-xl opacity-0 group-hover:opacity-20 blur-md transition-opacity"></div>
             </div>
           </Link>
 
