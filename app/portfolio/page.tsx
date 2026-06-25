@@ -1,10 +1,15 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import FadeIn from '../components/FadeIn';
 import PortfolioFilter from '../components/PortfolioFilter';
 
-export const metadata = {
-  title: "Portfolio , Zaitech Innovation",
-  description: "See our work , websites, custom software, mobile apps, and branding delivered for Zambian businesses.",
+const description = "See our work , websites, custom software, mobile apps, and branding delivered for Zambian businesses.";
+
+export const metadata: Metadata = {
+  title: "Portfolio",
+  description,
+  alternates: { canonical: "/portfolio" },
+  openGraph: { url: "/portfolio", title: "Portfolio | Zaitech Innovation", description },
 };
 
 const industries = [

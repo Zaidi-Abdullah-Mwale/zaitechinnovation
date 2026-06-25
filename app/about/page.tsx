@@ -1,9 +1,14 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import FadeIn from '../components/FadeIn';
 
-export const metadata = {
-  title: "About Us , Zaitech Innovation",
-  description: "Learn about Zaitech Innovation , Zambia's trusted technology partner for web development, software, and digital solutions.",
+const description = "Learn about Zaitech Innovation , Zambia's trusted technology partner for web development, software, and digital solutions.";
+
+export const metadata: Metadata = {
+  title: "About Us",
+  description,
+  alternates: { canonical: "/about" },
+  openGraph: { url: "/about", title: "About Us | Zaitech Innovation", description },
 };
 
 const values = [

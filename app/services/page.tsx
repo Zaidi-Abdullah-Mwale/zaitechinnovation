@@ -1,9 +1,14 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import FadeIn from '../components/FadeIn';
 
-export const metadata = {
-  title: "Services , Zaitech Innovation",
-  description: "Comprehensive digital solutions: web development, custom software, mobile apps, digital marketing, branding, and IT support.",
+const description = "Comprehensive digital solutions: web development, custom software, mobile apps, digital marketing, branding, and IT support.";
+
+export const metadata: Metadata = {
+  title: "Services",
+  description,
+  alternates: { canonical: "/services" },
+  openGraph: { url: "/services", title: "Services | Zaitech Innovation", description },
 };
 
 const services = [
