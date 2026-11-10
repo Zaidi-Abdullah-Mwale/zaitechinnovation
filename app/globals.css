@@ -1,165 +1,147 @@
 @import "tailwindcss";
 
-:root {
-  --primary: #0d2461;
-  --primary-dark: #07163a;
-  --accent: #e85e1a;
-  --accent-light: #ff7a35;
-  --bg: #f0f2f8;
-  --text: #1a2340;
-  --body: #4a5568;
-  --border: #dde2ef;
-}
+/* The site header while it is transparent over a dark image hero. Needs JS
+   because only JS can turn the header solid on scroll. */
+@custom-variant over-hero (html.js:has([data-dark-hero]) #site-header:not([data-solid]) &);
 
+/* ─── Design tokens ──────────────────────────────────────────────
+   Brand navy and white carry the layout; brand orange is the accent.
+
+   Contrast rules (WCAG AA):
+   - No text colour reaches 4.5:1 on brand orange #e85e1a, so filled
+     buttons use brand-strong (#c44c0e, the old site's gradient end)
+     with white text — 4.79:1.
+   - #e85e1a itself is for dots, bars, icons, borders and large text
+     (3:1 is enough there).
+   - Small orange text on navy uses brand-light — 6.24:1.             */
 @theme {
-  --font-body: var(--font-body);
+  /* Brand navy: text, dark sections and dark buttons. */
+  --color-ink: #0d2461;
+  --color-ink-soft: #132d6e;
+  --color-brand: #e85e1a;
+  --color-brand-strong: #c44c0e;
+  --color-brand-stronger: #a8400b;
+  --color-brand-light: #ff8a4c;
+  --color-paper: #f5f6fa;
+  --color-white: #ffffff;
+  /* Meta text and large text only: 4.34:1 on paper. */
+  --color-grey: #6b7489;
+  /* Body copy on paper and white: 6.97:1. */
+  --color-grey-strong: #4a5568;
+  --color-line: #dfe3ee;
+  --color-line-dark: #24397a;
+  --color-danger: #b42318;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
 }
 
-body {
-  color: var(--text);
-  overflow-x: hidden;
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 6rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-brand);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .on-dark :focus-visible,
+  html.js:has([data-dark-hero]) #site-header:not([data-solid]) :focus-visible {
+    outline-color: var(--color-brand);
+  }
 }
 
-/* ─── Typography helpers ─────────────────────────────────────── */
-.section-tag {
-  display: inline-block;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.18em;
+/* ─── Layout helpers ─────────────────────────────────────────── */
+@utility container-x {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+
+  @media (width >= 48rem) {
+    padding-inline: 2rem;
+  }
+
+  @media (width >= 80rem) {
+    padding-inline: 3rem;
+  }
+}
+
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 10px;
 }
 
-.section-title {
-  font-size: clamp(28px, 4vw, 44px);
-  font-weight: 800;
-  color: var(--primary);
-  line-height: 1.12;
-  margin-bottom: 14px;
+/* ─── Motion ─────────────────────────────────────────────────────
+   Reveal styles only apply once JS has added `.js` to <html>, so the
+   page reads normally with scripts disabled.                        */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 700ms var(--ease-out-quart),
+      transform 700ms var(--ease-out-quart);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  .js [data-reveal][data-shown] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .hero-rise {
+    animation: hero-rise 900ms var(--ease-out-quart) both;
+    animation-delay: var(--rise-delay, 0ms);
+  }
 }
 
-.section-title span {
-  color: var(--accent);
-}
-
-.section-sub {
-  font-size: 16px;
-  color: var(--body);
-  line-height: 1.75;
-  max-width: 580px;
-}
-
-/* ─── Glassmorphism ──────────────────────────────────────────── */
-.glass {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 16px;
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-}
-
-.glass-dark {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 16px;
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-}
-
-/* ─── Gradient text ──────────────────────────────────────────── */
-@keyframes gradient-shift {
-  0%   { background-position: 0% 50%; }
-  50%  { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-
-.gradient-text {
-  background: linear-gradient(135deg, #e85e1a, #ff9a5c, #ffba8a, #e85e1a);
-  background-size: 300% 300%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: gradient-shift 5s ease infinite;
-}
-
-/* ─── Dot grid background ────────────────────────────────────── */
-.dot-grid {
-  background-image: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.04) 1px, transparent 0);
-  background-size: 40px 40px;
-}
-
-.dot-grid-light {
-  background-image: radial-gradient(circle at 1px 1px, rgba(13, 36, 97, 0.07) 1px, transparent 0);
-  background-size: 32px 32px;
-}
-
-/* ─── Glow orb ───────────────────────────────────────────────── */
-.glow-orb {
-  position: absolute;
-  border-radius: 9999px;
-  filter: blur(80px);
-  pointer-events: none;
-}
-
-/* ─── Animations ─────────────────────────────────────────────── */
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50%       { transform: translateY(-12px); }
-}
-
-.animate-float {
-  animation: float 5s ease-in-out infinite;
-}
-
-@keyframes float-delay {
-  0%, 100% { transform: translateY(0px); }
-  50%       { transform: translateY(-8px); }
-}
-
-.animate-float-delay {
-  animation: float-delay 6s ease-in-out 1.5s infinite;
-}
-
-@keyframes pulse-dot {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50%       { opacity: 0.5; transform: scale(0.75); }
-}
-
-.animate-pulse-dot {
-  animation: pulse-dot 2s ease-in-out infinite;
-}
-
-@keyframes scroll-line {
-  0%   { transform: scaleY(0); transform-origin: top; opacity: 1; }
-  50%  { transform: scaleY(1); transform-origin: top; opacity: 1; }
-  100% { transform: scaleY(1); transform-origin: bottom; opacity: 0; }
-}
-
-.scroll-line {
-  animation: scroll-line 2s ease-in-out infinite;
-}
-
-/* ─── Card hover glow ────────────────────────────────────────── */
-.card-glow:hover {
-  box-shadow: 0 0 0 1px rgba(232, 94, 26, 0.2), 0 20px 60px rgba(0, 0, 0, 0.12);
-}
-
-/* ─── Gradient border ────────────────────────────────────────── */
-.gradient-border {
-  position: relative;
-}
-
-.gradient-border::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(135deg, rgba(232, 94, 26, 0.4), rgba(13, 36, 97, 0.3));
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }

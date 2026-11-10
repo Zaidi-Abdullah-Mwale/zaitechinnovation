@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls \"/home/isaac/My Projects/ziateck/public/\" && find /tmp -name \"*.png\" -o -name \"*.jpg\" -o -name \"*.jpeg\" -o -name \"*.webp\" 2>/dev/null | head -20)",
+      "Read(//tmp/**)",
+      "Bash(find /home/isaac -maxdepth 3 -type f \\\\\\( -name \"*.png\" -o -name \"*.jpg\" -o -name \"*.jpeg\" -o -name \"*.webp\" \\\\\\) 2>/dev/null | grep -v \".cache\" | grep -v \"env/\" | head -30)",
+      "Read(//home/isaac/**)",
+      "Bash(cp \"/home/isaac/Documents/Zaitech/zaidi.jpg\" \"/home/isaac/My Projects/ziateck/public/hero-bg.jpg\")",
+      "Bash(npx tsc *)",
+      "WebFetch(domain:bugs.nextjs.org)"
+    ],
+    "additionalDirectories": [
+      "/home/isaac/Documents/Zaitech"
+    ]
+  }
+}
