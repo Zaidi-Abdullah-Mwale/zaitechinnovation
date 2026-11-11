@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import CtaBand from "../components/CtaBand";
 import ProcessSteps from "../components/ProcessSteps";
 import ServiceIcon from "../components/ServiceIcon";
@@ -48,6 +49,15 @@ export default function ServicesPage() {
                       <ServiceIcon slug={s.slug} className="size-6 text-ink" />
                     </div>
                     <h2 className="mt-6 text-3xl leading-tight font-semibold md:text-4xl">{s.name}</h2>
+                    <div className="relative mt-8 aspect-[4/3] overflow-hidden rounded-2xl bg-line">
+                      <Image
+                        src={s.heroImage}
+                        alt=""
+                        fill
+                        sizes="(min-width: 768px) 33vw, 100vw"
+                        className="object-cover"
+                      />
+                    </div>
                   </div>
                 </div>
                 <div className="md:col-span-7 md:col-start-6">

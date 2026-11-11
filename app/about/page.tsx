@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import CtaBand from "../components/CtaBand";
 import ProcessSteps from "../components/ProcessSteps";
 import { ArrowLink, PageHeader } from "../components/ui";
@@ -62,7 +63,19 @@ export default function AboutPage() {
 
       <section className="bg-white">
         <div className="container-x grid gap-12 py-20 md:grid-cols-12 md:py-28">
-          <p className="eyebrow text-grey-strong md:col-span-3 md:pt-3">Who we are</p>
+          <div className="flex flex-col md:col-span-4 md:pt-3">
+            <p className="eyebrow text-grey-strong">Who we are</p>
+            {/* Grows to match the height of the text column beside it. */}
+            <div className="relative mt-6 aspect-[4/3] overflow-hidden rounded-2xl bg-line md:aspect-auto md:min-h-64 md:flex-1" data-reveal>
+              <Image
+                src="/brand/brand2.png"
+                alt="Zaitech Innovation 2026 company profiles with the ZI mark in navy and orange"
+                fill
+                sizes="(min-width: 768px) 33vw, 100vw"
+                className="object-cover"
+              />
+            </div>
+          </div>
           <div className="md:col-span-8 md:col-start-5" data-reveal>
             <p className="font-display text-[clamp(1.6rem,3.2vw,2.5rem)] leading-[1.2] font-medium">
               We bring design and development under one roof, so the people shaping how something
